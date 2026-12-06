@@ -1,0 +1,28 @@
+# Frontend
+node_modules/
+dist/
+
+# Backend Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Environment dan rahasia
+.env
+.env.*
+!.env.example
+
+# Editor dan sistem
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# File hasil upload pengguna
+backend/uploads/
+
+# File log
+*.log
+frontend/resolution-log.txt
+frontend/typecheck-errors.txt
