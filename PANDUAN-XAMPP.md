@@ -1,7 +1,8 @@
 # Cetakin — Panduan Menjalankan dengan MySQL XAMPP
 
 Website jasa print & jilid mahasiswa: upload berkas, pilih jilid (hardcover, spiral,
-lakban mika), ambil di gerai atau diantar, bayar online (simulasi) atau COD, plus dasbor admin.
+lakban mika), ambil di gerai atau diantar, bayar online melalui Midtrans Sandbox atau COD,
+plus dasbor admin.
 
 ## Isi folder
 - `backend/`  — API Python (FastAPI) yang terhubung ke MySQL
@@ -36,10 +37,19 @@ python -m uvicorn server:app --reload --port 8001
 ```
 
 Jika MySQL XAMPP kamu memakai password, isi `MYSQL_PASSWORD=` di file `backend/.env`.
+Isi `MIDTRANS_SERVER_KEY` dan `MIDTRANS_CLIENT_KEY` dengan key Sandbox dari dashboard
+Midtrans. Biarkan `MIDTRANS_IS_PRODUCTION=false` untuk pengujian.
 Cek berhasil: buka http://localhost:8001/api/pricing — harus tampil data harga.
 
 ## 4. Jalankan frontend
 Buka Command Prompt **baru** di folder `frontend`:
+
+```
+copy .env.example .env.local
+```
+
+Isi `VITE_MIDTRANS_CLIENT_KEY` pada `frontend/.env.local` dengan Client Key Sandbox
+dari akun yang sama dengan Server Key backend, lalu jalankan:
 
 ```
 yarn install
@@ -57,7 +67,10 @@ Buka **http://localhost:3000** di browser. Biarkan kedua jendela Command Prompt 
 Halaman admin ada di http://localhost:3000/admin
 
 ## Catatan penting
-- **Pembayaran online masih SIMULASI** — tombol "Bayar Sekarang" langsung menandai lunas tanpa uang sungguhan.
+- **Pembayaran online menggunakan Midtrans Sandbox** — transaksi hanya untuk pengujian.
+  Agar status pesanan diperbarui otomatis, URL notifikasi Midtrans harus mengarah ke
+  `https://<domain-publik>/api/payments/midtrans/notification`; `localhost` tidak dapat
+  dijangkau oleh Midtrans.
 - Nomor WhatsApp & alamat gerai masih contoh. Ubah di `backend/lib/pricing.py` dan `frontend/src/lib/pricing.ts` (bagian `STORE`).
 - Berkas yang diupload pelanggan tersimpan di folder `backend/uploads/`.
 - Sebelum dipakai sungguhan, ganti `SESSION_SECRET` di `backend/.env` dengan teks acak yang panjang.
@@ -67,3 +80,7 @@ Halaman admin ada di http://localhost:3000/admin
 - **`Access denied for user 'root'`** → isi `MYSQL_PASSWORD` di `backend/.env` sesuai password MySQL kamu.
 - **Halaman tampil tapi login gagal / data kosong** → backend (langkah 3) belum berjalan di port 8001.
 - **Port 3000 atau 8001 sudah dipakai** → tutup aplikasi lain yang memakai port itu, lalu jalankan ulang.
+- **Tombol pembayaran gagal** → pastikan dependency backend terpasang, `MIDTRANS_SERVER_KEY`
+  dan `MIDTRANS_CLIENT_KEY` di `backend/.env` serta `VITE_MIDTRANS_CLIENT_KEY` di
+  `frontend/.env.local` telah diisi dengan key Sandbox yang cocok, lalu restart backend
+  dan frontend. Script Snap frontend saat ini menggunakan URL Sandbox.

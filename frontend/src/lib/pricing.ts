@@ -1,6 +1,14 @@
 // Client-side mirror of the backend pricing matrix (backend/lib/pricing.py).
 // Kept local so the landing calculator works even in the static preview with no backend.
-import type { DeliveryMethod, Finishing, PaperSize, PaperType, PrintMode, PaymentMethod } from "./types";
+import type {
+  DeliveryMethod,
+  Finishing,
+  OrderStatus,
+  PaperSize,
+  PaperType,
+  PrintMode,
+  PaymentMethod,
+} from "./types";
 
 export interface SpecDraft {
   paper_size: PaperSize;
@@ -42,11 +50,11 @@ export const DELIVERY_METHODS: Record<DeliveryMethod, { price: number; name: str
   COURIER_EXPEDITION: { price: 18000, name: "Ekspedisi Reguler (Luar Kampus)" },
 };
 export const PAYMENT_METHODS: Record<PaymentMethod, string> = {
-  ONLINE: "Bayar Online (QRIS / Transfer — Simulasi)",
+  ONLINE: "Bayar Online (QRIS / Transfer — Midtrans)",
   COD: "COD — Bayar di Tempat",
 };
 
-export const STATUS_FLOW: string[] = [
+export const STATUS_FLOW: OrderStatus[] = [
   "MENUNGGU_PEMBAYARAN",
   "ANTREAN_CETAK",
   "SEDANG_DICETAK",

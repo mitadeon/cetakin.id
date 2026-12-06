@@ -33,7 +33,7 @@ DELIVERY_METHODS = {
     "COURIER_EXPEDITION": {"price": 18000, "name": "Ekspedisi Reguler (Luar Kampus)"},
 }
 
-PAYMENT_METHODS = {"ONLINE": "Bayar Online (QRIS / Transfer — Simulasi)", "COD": "COD — Bayar di Tempat"}
+PAYMENT_METHODS = {"ONLINE": "Bayar Online (QRIS / Transfer — Midtrans)", "COD": "COD — Bayar di Tempat"}
 
 STATUS_FLOW = [
     "MENUNGGU_PEMBAYARAN",
